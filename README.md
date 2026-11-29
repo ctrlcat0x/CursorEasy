@@ -1,6 +1,6 @@
 # CursorEasy
 
-CursorEasy is a portable Windows app for finding and applying cursor packs. Browse **102 cursor packs**, preview each pack in the gallery, and save the ones you like to Favourites.
+CursorEasy is a portable Windows app for finding and applying cursor packs. Browse **104 cursor packs**, preview each pack in the gallery, and save the ones you like to Favourites.
 
 ![CursorEasy showing the Browse gallery with search and Filter](docs/screenshot.png)
 

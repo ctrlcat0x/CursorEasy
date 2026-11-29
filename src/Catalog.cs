@@ -104,6 +104,7 @@ internal static class Catalog
             "Skyrim/SmallSkyrim" => "Skyrim · Small",
             "fleurdelys" => "Fleur de Lys",
             "jinshi" => "Jinhsi",
+            "McLaren F1" => "McLaren F1",
             "macOS dark" => "macOS Dark",
             "macOS light" => "macOS Light",
             "firefly/CursorsNoSam" => "Firefly · No SAM",
