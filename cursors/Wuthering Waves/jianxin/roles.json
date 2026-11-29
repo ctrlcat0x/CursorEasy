@@ -1,0 +1,17 @@
+{
+  "Arrow": "Normal_select.ani",
+  "Help": "Help_selection.ani",
+  "AppStarting": "Working_in_background.ani",
+  "Wait": "Busy.ani",
+  "Crosshair": "",
+  "IBeam": "Text_select.ani",
+  "NWPen": "",
+  "No": "Unvailable.ani",
+  "SizeNS": "Vertical_resize.ani",
+  "SizeWE": "Horizontal_resize.ani",
+  "SizeNWSE": "Diagonal_resize1.ani",
+  "SizeNESW": "Diagonal_resize2.ani",
+  "SizeAll": "Move.ani",
+  "UpArrow": "Alternater_selec.ani",
+  "Hand": "Link_selection.ani"
+}

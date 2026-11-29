@@ -88,13 +88,21 @@ internal static class Catalog
             throw new InvalidDataException($"{directory} is missing a category folder.");
 
         string category = directory[..separator];
-        // Keep IDs independent of category names so moving a pack preserves favourites.
-        string id = directory[(separator + 1)..];
-        string title = id switch
+        string packPath = directory[(separator + 1)..];
+        // Keep existing IDs when folders move or display names change.
+        string id = packPath switch
+        {
+            "Noelle" => "Noelle Cursor",
+            "Wanderer" => "Wanderer Cursor",
+            _ => packPath
+        };
+        string title = packPath switch
         {
             "Skyrim/Skyrimouses" => "Skyrim",
             "Skyrim/SmallSkyrim" => "Skyrim · Small",
-            _ => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(id.Replace("_", " ").Replace("/", " · "))
+            "fleurdelys" => "Fleur de Lys",
+            "jinshi" => "Jinhsi",
+            _ => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(packPath.Replace("_", " ").Replace("/", " · "))
         };
         var assets = files
             .Where(file => Path.GetExtension(file.Name).ToLowerInvariant() is ".cur" or ".ani")
@@ -189,7 +197,10 @@ internal static class Catalog
         for (int i = 0; i < RoleKeys.Length; i++)
         {
             string role = RoleKeys[i];
-            if (names.TryGetValue(role, out string? filename) && assets.TryGetValue(filename, out var asset))
+            names.TryGetValue(role, out string? filename);
+            if (filename == "" && i != 0)
+                continue; // An empty mapping lets Windows use its default cursor for this role.
+            if (filename is not null && assets.TryGetValue(filename, out var asset))
                 roles.Add(role, asset);
             else if (i < 15 || filename is not null)
                 throw new InvalidDataException($"{id} is missing the cursor for {RoleLabels[i]}.");

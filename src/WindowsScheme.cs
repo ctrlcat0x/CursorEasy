@@ -79,7 +79,14 @@ internal static class WindowsScheme
     {
         using var key = Registry.CurrentUser.OpenSubKey(CursorKey);
         string? scheme = key?.GetValue("") as string;
-        return scheme?.StartsWith(SchemePrefix, StringComparison.Ordinal) == true ? scheme[SchemePrefix.Length..] : null;
+        if (scheme?.StartsWith(SchemePrefix, StringComparison.Ordinal) != true)
+            return null;
+        return scheme[SchemePrefix.Length..] switch
+        {
+            "Noelle Cursor" => "Noelle",
+            "Wanderer Cursor" => "Wanderer",
+            var name => name
+        };
     }
 
     public static bool CanRestore() => CurrentName() is not null &&
