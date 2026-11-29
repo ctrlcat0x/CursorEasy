@@ -1,0 +1,6 @@
+/.vs/
+/dist/
+/src/bin/
+/src/obj/
+*.user
+*.pubxml.user
