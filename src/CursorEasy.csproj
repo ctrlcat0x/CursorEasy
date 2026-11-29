@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>CursorEasy</Product>
     <Description>A portable Windows cursor gallery and scheme manager.</Description>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
@@ -22,7 +22,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
     <Content Include="Assets\CursorEasy.ico;Assets\CursorEasy.png" CopyToOutputDirectory="PreserveNewest" />
-    <EmbeddedResource Include="../cursors/**/*.ani;../cursors/**/*.cur;../cursors/**/*.inf">
+    <EmbeddedResource Include="../cursors/**/*.ani;../cursors/**/*.cur;../cursors/**/*.inf;../cursors/**/roles.json"
+                      Exclude="../cursors/new/**">
       <LogicalName>CursorAssets/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
   </ItemGroup>

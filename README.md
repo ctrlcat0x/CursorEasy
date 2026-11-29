@@ -1,8 +1,8 @@
 # CursorEasy
 
-CursorEasy is a portable Windows app for finding and applying cursor packs. Browse **32 packs with 528 built-in cursors**, preview each pack in the gallery, and save the ones you like to Favourites.
+CursorEasy is a portable Windows app for finding and applying cursor packs. Browse **55 packs with 951 built-in cursor files**, preview each pack in the gallery, and save the ones you like to Favourites.
 
-![CursorEasy showing the search bar, Favourites, and Browse gallery](docs/screenshot.png)
+![CursorEasy showing the 55-pack Browse gallery with search and Filter](docs/screenshot.png)
 
 ## Download
 
@@ -13,9 +13,18 @@ Open the EXE on Windows 11 or Windows 10 version 2004 or later. The Windows App 
 ## Use CursorEasy
 
 - **Find a pack.** Type its name in the search bar, or press **Ctrl+F** to jump there.
+- **Filter by category.** Open **Filter** beside search and uncheck a category to hide its packs.
 - **Preview the cursors.** Hover over a card to cycle through the pack and see its animated cursors in motion.
 - **Save or apply.** Select a card to add it to **Favourites** or choose **Apply cursors** to switch your Windows cursor scheme.
 - **Go back.** Use **Restore previous** to return to the cursor scheme you had before applying a pack.
+
+### Category filters
+
+![Filter dropdown with all six categories checked](docs/category-filter.png)
+
+### Pack actions
+
+![Floating action bar with Favourite and Apply cursors buttons](docs/pack-actions.png)
 
 ## Build from source
 

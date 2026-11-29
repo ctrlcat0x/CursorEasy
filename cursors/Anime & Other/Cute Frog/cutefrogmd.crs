@@ -1,0 +1,51 @@
+﻿[UpArrow]
+Path=Alternate Select.ani
+
+[Help]
+Path=Help Select.ani
+
+[SizeNS]
+Path=Vertical Resize.cur
+
+[Arrow]
+Path=Normal Select 2.ani
+
+[AppStarting]
+Path=Working In Background 2.ani
+
+[IBeam]
+Path=Text Select.cur
+
+[No]
+Path=Unavailable.ani
+
+[SizeAll]
+Path=Move.cur
+
+[Person]
+Path=Person Select.ani
+
+[Crosshair]
+Path=Precision Select.cur
+
+[Pin]
+Path=Location Select.ani
+
+[Hand]
+Path=Link Select.ani
+
+[NWPen]
+Path=Handwriting.ani
+
+[SizeNESW]
+Path=Diagonal Rezise 2.cur
+
+[SizeWE]
+Path=Horizontal Resize.cur
+
+[SizeNWSE]
+Path=Diagonal 1.cur
+
+[Wait]
+Path=Busy.ani
+

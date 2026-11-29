@@ -1,0 +1,19 @@
+{
+  "Arrow": "Normal Select 2.ani",
+  "Help": "Help Select.ani",
+  "AppStarting": "Working In Background 2.ani",
+  "Wait": "Busy.ani",
+  "Crosshair": "Precision Select.cur",
+  "IBeam": "Text Select.cur",
+  "NWPen": "Handwriting.ani",
+  "No": "Unavailable.ani",
+  "SizeNS": "Vertical Resize.cur",
+  "SizeWE": "Horizontal Resize.cur",
+  "SizeNWSE": "Diagonal 1.cur",
+  "SizeNESW": "Diagonal Rezise 2.cur",
+  "SizeAll": "Move.cur",
+  "UpArrow": "Alternate Select.ani",
+  "Hand": "Link Select.ani",
+  "Pin": "Location Select.ani",
+  "Person": "Person Select.ani"
+}

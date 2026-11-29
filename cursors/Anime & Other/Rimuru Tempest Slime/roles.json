@@ -1,0 +1,19 @@
+{
+  "Arrow": "normal-select_32-48-64.ani",
+  "Help": "help-select-main.cur",
+  "AppStarting": "working-in-background_32-48-64.ani",
+  "Wait": "Rimuru Tempest Slime Awaken_32-48-64.ani",
+  "Crosshair": "precision-select.cur",
+  "IBeam": "text-select.cur",
+  "NWPen": "handwriting_32-48-64.ani",
+  "No": "unavailable_32-48-64.ani",
+  "SizeNS": "vertical-resize.cur",
+  "SizeWE": "horizontal-resize.cur",
+  "SizeNWSE": "diagonal-resize-nw-se.cur",
+  "SizeNESW": "diagonal-resize-ne-sw.cur",
+  "SizeAll": "move.cur",
+  "UpArrow": "Rimuru Tempest Slime - Alternate_32-48-64.ani",
+  "Hand": "link-select_32-48-64.ani",
+  "Pin": "location-select_32-48-64.ani",
+  "Person": "person-select_32-48-64.ani"
+}

@@ -1,0 +1,19 @@
+{
+  "Arrow": "pointer.ani",
+  "Help": "help.ani",
+  "AppStarting": "working.ani",
+  "Wait": "busy.ani",
+  "Crosshair": "cross.ani",
+  "IBeam": "text.ani",
+  "NWPen": "handwriting.ani",
+  "No": "unavailable.ani",
+  "SizeNS": "vert.ani",
+  "SizeWE": "horz.ani",
+  "SizeNWSE": "dgn1.ani",
+  "SizeNESW": "dgn2.ani",
+  "SizeAll": "move.ani",
+  "UpArrow": "alternate.ani",
+  "Hand": "link.ani",
+  "Pin": "loc.ani",
+  "Person": "person.ani"
+}

@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
@@ -19,7 +20,7 @@ namespace CursorEasy;
 internal sealed class MainWindow : Window
 {
     private sealed record Card(CursorPack Pack, Button Button, Border Stage, Image Image,
-        TextBlock Badge);
+        TextBlock Badge, TextBlock Detail);
 
     private readonly UISettings _settings = new();
     private readonly NativePreview _renderer = new();
@@ -29,6 +30,7 @@ internal sealed class MainWindow : Window
     private readonly byte[] _previewPixels = new byte[NativePreview.Size * NativePreview.Size * 4];
     private readonly IDictionary<string, WriteableBitmap> _thumbnails = new Dictionary<string, WriteableBitmap>();
     private readonly List<Card> _cards = [];
+    private readonly HashSet<string> _hiddenCategories = new(StringComparer.OrdinalIgnoreCase);
     private readonly Grid _favouritesGrid = new();
     private readonly Grid _browseGrid = new();
     private readonly StackPanel _favouritesSection = new() { Spacing = 12 };
@@ -38,7 +40,12 @@ internal sealed class MainWindow : Window
     private readonly TextBlock _heading = Text("Browse", 28, semibold: true);
     private readonly AutoSuggestBox _search = new()
     {
-        PlaceholderText = "Search cursor packs", QueryIcon = new SymbolIcon(Symbol.Find)
+        PlaceholderText = "Search cursor packs", QueryIcon = new SymbolIcon(Symbol.Find),
+        VerticalAlignment = VerticalAlignment.Stretch
+    };
+    private readonly DropDownButton _filter = new()
+    {
+        Content = "Filter", VerticalAlignment = VerticalAlignment.Stretch, IsEnabled = false
     };
     private readonly ScrollViewer _scroll = new()
     {
@@ -82,7 +89,11 @@ internal sealed class MainWindow : Window
     {
         Title = "CursorEasy";
         SystemBackdrop = new MicaBackdrop();
-        var root = new Grid { KeyboardAcceleratorPlacementMode = KeyboardAcceleratorPlacementMode.Hidden };
+        var root = new Grid
+        {
+            Style = AppStyle("CursorWindowSurfaceStyle"),
+            KeyboardAcceleratorPlacementMode = KeyboardAcceleratorPlacementMode.Hidden
+        };
         root.RowDefinitions.Add(new() { Height = GridLength.Auto });
         root.RowDefinitions.Add(new() { Height = new GridLength(1, GridUnitType.Star) });
         Content = root;
@@ -107,17 +118,21 @@ internal sealed class MainWindow : Window
         var content = new Grid();
         content.RowDefinitions.Add(new() { Height = GridLength.Auto });
         content.RowDefinitions.Add(new() { Height = new GridLength(1, GridUnitType.Star) });
-        var gallerySurface = new Border
-        {
-            Style = AppStyle("CursorGallerySurfaceStyle"), Child = content
-        };
-        Add(root, gallerySurface, 1);
+        Add(root, content, 1);
 
         var searchRow = new Grid
         {
-            Margin = new Thickness(24, 16, 24, 4), Children = { _search }
+            Margin = new Thickness(24, 16, 24, 4), ColumnSpacing = 8, MinHeight = 32,
+            ColumnDefinitions = { new() { Width = new GridLength(1, GridUnitType.Star) }, new() { Width = GridLength.Auto } },
+            Children = { _search, _filter }
         };
+        Grid.SetColumn(_filter, 1);
+        _search.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("ms-appx:///SearchResources.xaml")
+        });
         AutomationProperties.SetName(_search, "Search cursor packs");
+        AutomationProperties.SetName(_filter, "Filter by category");
         Add(content, searchRow, 0);
 
         _favouritesSection.Children.Add(SectionHeader(Text("Favourites", 28, semibold: true), _favouritesCount));
@@ -161,13 +176,7 @@ internal sealed class MainWindow : Window
         Add(content, _notice, 1);
         root.SizeChanged += (_, args) => selectionLabel.Visibility = args.NewSize.Width >= 505 ? Visibility.Visible : Visibility.Collapsed;
 
-        _search.TextChanged += (_, _) =>
-        {
-            if (_selection is not null && !Matches(_selection))
-                Select(null);
-            RefreshGallery();
-            _scroll.ChangeView(null, 0, null, !_settings.AnimationsEnabled);
-        };
+        _search.TextChanged += (_, _) => UpdateGalleryQuery();
         _restore.Click += (_, _) => Run(() =>
         {
             WindowsScheme.Restore();
@@ -232,8 +241,10 @@ internal sealed class MainWindow : Window
         Run(() => _favourites = Preferences.Favourites());
         try
         {
-            foreach (var pack in Catalog.Read())
+            var packs = Catalog.Read();
+            foreach (var pack in packs)
                 _cards.Add(CreateCard(pack));
+            SetUpCategoryFilter(packs);
         }
         catch (Exception error)
         {
@@ -277,17 +288,18 @@ internal sealed class MainWindow : Window
         };
         var name = Text(pack.Name, 13, semibold: true);
         name.TextTrimming = TextTrimming.CharacterEllipsis;
-        var cursorCount = Text(CountLabel(pack.Assets.Length, "cursor"), 12, secondary: true);
+        var detail = Text("", 12, secondary: true);
+        detail.TextTrimming = TextTrimming.CharacterEllipsis;
         var button = new Button
         {
             HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch,
             VerticalContentAlignment = VerticalAlignment.Stretch, Style = AppStyle("CursorCardStyle"),
             CornerRadius = new CornerRadius(8), BorderThickness = new Thickness(1), Padding = new Thickness(10, 6, 10, 9),
-            Content = new StackPanel { Spacing = 7, Children = { stage, new StackPanel { Spacing = 2, Children = { name, cursorCount } } } }
+            Content = new StackPanel { Spacing = 7, Children = { stage, new StackPanel { Spacing = 2, Children = { name, detail } } } }
         };
         AutomationProperties.SetName(button, $"{pack.Name}, {pack.Assets.Length} cursors");
         AutomationProperties.SetHelpText(button, "Select to see favourite and apply actions.");
-        var card = new Card(pack, button, stage, image, badge);
+        var card = new Card(pack, button, stage, image, badge, detail);
         ResetPreview(card);
         button.Click += (_, _) => Select(pack);
         button.PointerEntered += (_, _) => StartPreview(card);
@@ -345,9 +357,44 @@ internal sealed class MainWindow : Window
         }
     }
 
-    private bool Matches(CursorPack pack) => _search.Text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-        .All(term => pack.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                     pack.SourceName.Contains(term, StringComparison.OrdinalIgnoreCase));
+    private void SetUpCategoryFilter(CursorPack[] packs)
+    {
+        var choices = new StackPanel();
+        foreach (string category in packs.Select(pack => pack.Category).Distinct().Order(StringComparer.CurrentCultureIgnoreCase))
+        {
+            var checkbox = new CheckBox { Content = category, IsChecked = true };
+            checkbox.Checked += (_, _) =>
+            {
+                _hiddenCategories.Remove(category);
+                UpdateGalleryQuery();
+            };
+            checkbox.Unchecked += (_, _) =>
+            {
+                _hiddenCategories.Add(category);
+                UpdateGalleryQuery();
+            };
+            choices.Children.Add(checkbox);
+        }
+
+        _filter.Flyout = new Flyout { Content = choices, Placement = FlyoutPlacementMode.BottomEdgeAlignedRight };
+        _filter.IsEnabled = choices.Children.Count > 0;
+    }
+
+    private void UpdateGalleryQuery()
+    {
+        _empty.Text = _hiddenCategories.Count == 0
+            ? "No cursor packs match your search."
+            : "No cursor packs match. Check more categories or change your search.";
+        if (_selection is not null && !Matches(_selection))
+            Select(null);
+        RefreshGallery();
+        _scroll.ChangeView(null, 0, null, !_settings.AnimationsEnabled);
+    }
+
+    private bool Matches(CursorPack pack) => !_hiddenCategories.Contains(pack.Category) &&
+        _search.Text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .All(term => pack.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                         pack.SourceName.Contains(term, StringComparison.OrdinalIgnoreCase));
 
     private void RefreshScheme()
     {
@@ -401,13 +448,11 @@ internal sealed class MainWindow : Window
         if (_previewCard == card)
             return;
         StopPreview();
-        if (!_settings.AnimationsEnabled)
-        {
-            _previewCard = card;
-            return;
-        }
-
         _previewCard = card;
+        card.Detail.Text = Catalog.PreviewLabel(card.Pack, card.Pack.Assets[0]);
+        if (!_settings.AnimationsEnabled)
+            return;
+
         ScaleStage(card.Stage, 1.025f);
         _livePreview = new WriteableBitmap(NativePreview.Size, NativePreview.Size);
         _previewClock.Restart();
@@ -454,6 +499,8 @@ internal sealed class MainWindow : Window
 
         Draw(_livePreview, frame);
         card.Image.Source = _livePreview;
+        if (_previewFrame == -1)
+            card.Detail.Text = Catalog.PreviewLabel(card.Pack, card.Pack.Assets[role]);
         _previewFrame = frame;
     }
 
@@ -468,6 +515,7 @@ internal sealed class MainWindow : Window
             _thumbnails[asset.Resource] = thumbnail;
         }
         card.Image.Source = thumbnail;
+        card.Detail.Text = CountLabel(card.Pack.Assets.Length, "cursor");
     }
 
     private void Draw(WriteableBitmap bitmap, int frame)

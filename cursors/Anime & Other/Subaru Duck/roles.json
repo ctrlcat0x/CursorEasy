@@ -1,0 +1,19 @@
+{
+  "Arrow": "Subaru Normal.ani",
+  "Help": "Subaru Help.ani",
+  "AppStarting": "Subaru Busy -- Working In Progress.ani",
+  "Wait": "Subaru Busy -- Working In Progress.ani",
+  "Crosshair": "Subaru Precision.ani",
+  "IBeam": "Subaru Text.ani",
+  "NWPen": "Subaru Handwriting.ani",
+  "No": "Subaru Unavailable.ani",
+  "SizeNS": "Subaru Vertical.ani",
+  "SizeWE": "Subaru Horizontal.ani",
+  "SizeNWSE": "Subaru Diagonal 1.ani",
+  "SizeNESW": "Subaru Diagonal 2.ani",
+  "SizeAll": "Subaru Move.ani",
+  "UpArrow": "Subaru Alternate.ani",
+  "Hand": "Subaru Link.ani",
+  "Pin": "Subaru Location.ani",
+  "Person": "Subaru Person.ani"
+}
