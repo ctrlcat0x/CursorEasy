@@ -2,8 +2,6 @@
 
 CursorEasy is a portable Windows app for finding and applying cursor packs. Browse **100 cursor packs**, preview each pack in the gallery, and save the ones you like to Favourites.
 
-The System category includes Windows 11 and macOS-style cursor packs for Windows. Zenless Zone Zero has its own category alongside Honkai Star Rail and the other collections.
-
 ![CursorEasy showing the Browse gallery with search and Filter](docs/screenshot.png)
 
 ## Download
