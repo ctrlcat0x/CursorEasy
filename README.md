@@ -1,28 +1,32 @@
 # CursorEasy
 
-A portable WinUI 3 cursor gallery for Windows. Preview, favourite, and apply 32 cursor packs with 528 static and animated cursors built in.
+CursorEasy is a portable Windows app for finding and applying cursor packs. Browse **32 packs with 528 built-in cursors**, preview each pack in the gallery, and save the ones you like to Favourites.
 
-![CursorEasy showing the gallery, a selected favourite, and the cursor actions](docs/screenshot.jpg)
+![CursorEasy showing the search bar, Favourites, and Browse gallery](docs/screenshot.png)
 
-## Get started
+## Download
 
-Download `CursorEasy.exe` from the v1.0.0 release and open it on Windows 10 (version 2004 or later) or Windows 11, x64. The executable includes the Windows App SDK, .NET, and every cursor pack. First launch may take a moment while the runtime extracts.
+[**Download CursorEasy.exe for Windows x64**](https://github.com/ctrlcat0x/CursorEasy/releases/latest/download/CursorEasy.exe)
 
-- **Search** by pack name. Press **Ctrl+F** to jump to search.
-- **Hover** over a card to preview the cursors in that pack.
-- **Select** a card to favourite it or apply it to your Windows account.
-- **Restore previous** brings back your earlier Windows cursor scheme.
+Open the EXE on Windows 11 or Windows 10 version 2004 or later. The Windows App SDK, .NET runtime, and cursor packs are bundled in the executable. First launch may take a moment while the runtime extracts.
+
+## Use CursorEasy
+
+- **Find a pack.** Type its name in the search bar, or press **Ctrl+F** to jump there.
+- **Preview the cursors.** Hover over a card to cycle through the pack and see its animated cursors in motion.
+- **Save or apply.** Select a card to add it to **Favourites** or choose **Apply cursors** to switch your Windows cursor scheme.
+- **Go back.** Use **Restore previous** to return to the cursor scheme you had before applying a pack.
 
 ## Build from source
 
-On Windows with the .NET 8 SDK, run this from the repository root.
+Run this from the repository root on Windows with the .NET 8 SDK.
 
 ```powershell
 dotnet publish src/CursorEasy.csproj -c Release -p:PublishProfile=Portable -o dist/win-x64
 ```
 
-The output is `dist/win-x64/CursorEasy.exe`. See the [architecture guide](docs/architecture.md) for the catalog, renderer, and Windows integration.
+The portable build is written to `dist/win-x64/CursorEasy.exe`. The [architecture guide](docs/architecture.md) describes the WinUI 3 interface, embedded catalog, preview renderer, and Windows cursor integration.
 
 ## Credits
 
-Cursor artwork belongs to its respective creators. Original pack metadata is kept in [`cursors/`](cursors/). Redistribution terms for the supplied artwork have yet to be verified.
+Cursor artwork belongs to its respective creators. Original pack metadata is preserved in [`cursors/`](cursors/). Redistribution terms for the supplied artwork are unverified.
