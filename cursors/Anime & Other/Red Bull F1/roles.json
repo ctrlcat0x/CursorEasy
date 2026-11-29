@@ -1,0 +1,19 @@
+{
+  "Arrow": "arrow.ani",
+  "Help": "help.ani",
+  "AppStarting": "appstarting.ani",
+  "Wait": "wait.ani",
+  "Crosshair": "crosshair.ani",
+  "IBeam": "ibeam.ani",
+  "NWPen": "nwpen.ani",
+  "No": "no.ani",
+  "SizeNS": "sizens.ani",
+  "SizeWE": "sizewe.ani",
+  "SizeNWSE": "sizenwse.ani",
+  "SizeNESW": "sizenesw.ani",
+  "SizeAll": "sizeall.ani",
+  "UpArrow": "uparrow.ani",
+  "Hand": "hand.ani",
+  "Pin": "pin.ani",
+  "Person": "person.ani"
+}
