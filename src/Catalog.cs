@@ -60,8 +60,8 @@ internal static class Catalog
 
     private static readonly string[] RoleTokens =
     [
-        "pointer", "help", "working|work", "busy", "precision|cross", "text", "hand",
-        "unavailable|unavailiable", "vert", "horz", "dgn1", "dgn2", "move", "alternate", "link", "pin", "person"
+        "pointer", "help", "working|work", "busy", "precision|cross", "text", "hand|handwriting",
+        "unavailable|unavailiable", "vert", "horz", "dgn1|dng1", "dgn2|dng2", "move", "alternate", "link", "pin|loc", "person"
     ];
 
     private const string Prefix = "CursorAssets/";
@@ -88,6 +88,8 @@ internal static class Catalog
             throw new InvalidDataException($"{directory} is missing a category folder.");
 
         string category = directory[..separator];
+        if (category == "ZZZ")
+            category = "Zenless Zone Zero";
         string packPath = directory[(separator + 1)..];
         // Keep existing IDs when folders move or display names change.
         string id = packPath switch
@@ -102,6 +104,21 @@ internal static class Catalog
             "Skyrim/SmallSkyrim" => "Skyrim · Small",
             "fleurdelys" => "Fleur de Lys",
             "jinshi" => "Jinhsi",
+            "macOS dark" => "macOS Dark",
+            "macOS light" => "macOS Light",
+            "firefly/CursorsNoSam" => "Firefly · No SAM",
+            "firefly/CursorsWithSam" => "Firefly · With SAM",
+            "herta" => "The Herta",
+            "march-7th" => "March 7th",
+            "silver-wolf" => "Silver Wolf",
+            "ju-fufu" => "Ju Fufu",
+            "miyabi" => "Hoshimi Miyabi",
+            "ukinami" => "Yuzuha",
+            "ye-shunguang" => "Ye Shunguang",
+            "zhu-yuan/ZhuYuan（blue）" => "Zhu Yuan · Blue",
+            "zhu-yuan/ZhuYuan（Red）" => "Zhu Yuan · Red",
+            "zhu-yuan/ZhuYuan（White）" => "Zhu Yuan · White",
+            "zhu-yuan/ZhuYuan（Yellow）" => "Zhu Yuan · Yellow",
             _ => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(packPath.Replace("_", " ").Replace("/", " · "))
         };
         var assets = files

@@ -1,0 +1,55 @@
+[Version]
+signature="$CHICAGO$"
+
+[DefaultInstall]
+CopyFiles = Scheme.Cur, Scheme.Txt
+AddReg    = Scheme.Reg
+
+[DestinationDirs]
+Scheme.Cur = 10,"%CUR_DIR%"
+Scheme.Txt = 10,"%CUR_DIR%"
+
+[Scheme.Reg]
+HKCU,"Control Panel\Cursors\Schemes","%SCHEME_NAME%",,"%10%\%CUR_DIR%\%pointer%,%10%\%CUR_DIR%\%help%,%10%\%CUR_DIR%\%work%,%10%\%CUR_DIR%\%busy%,%10%\%CUR_DIR%\%Cross%,%10%\%CUR_DIR%\%Text%,%10%\%CUR_DIR%\%Hand%,%10%\%CUR_DIR%\%Unavailiable%,%10%\%CUR_DIR%\%Vert%,%10%\%CUR_DIR%\%Horz%,%10%\%CUR_DIR%\%Dgn1%,%10%\%CUR_DIR%\%Dgn2%,%10%\%CUR_DIR%\%move%,%10%\%CUR_DIR%\%alternate%,%10%\%CUR_DIR%\%link%,%10%\%CUR_DIR%\%pin%,%10%\%CUR_DIR%\%person%"
+
+[Scheme.Cur]
+Fufu normal.ani
+Fufu help.ani
+Fufu work.ani
+Fufu busy.ani
+Fufu text.ani
+Fufu unavailable.ani
+Fufu vert.ani
+Fufu horz.ani
+Fufu dgn1.ani
+Fufu dgn2.ani
+Fufu move.ani
+Fufu link.ani
+Fufu precision.ani
+Fufu hand.ani
+Fufu alt.ani
+Fufu location.ani
+Fufu person.ani
+
+[Scheme.Txt]
+
+[Strings]
+CUR_DIR       = "Cursors\Ju Fufu Cursor"
+SCHEME_NAME   = "Ju Fufu Cursor"
+pointer       = "Fufu normal.ani"
+help          = "Fufu help.ani"
+work          = "Fufu work.ani"
+busy          = "Fufu busy.ani"
+text          = "Fufu text.ani"
+unavailiable  = "Fufu unavailable.ani"
+vert          = "Fufu vert.ani"
+horz          = "Fufu horz.ani"
+dgn1          = "Fufu dgn1.ani"
+dgn2          = "Fufu dgn2.ani"
+move          = "Fufu move.ani"
+link          = "Fufu link.ani"
+cross         = "Fufu precision.ani"
+hand          = "Fufu hand.ani"
+alternate     = "Fufu alt.ani"
+pin           = "Fufu location.ani"
+person        = "Fufu person.ani"
