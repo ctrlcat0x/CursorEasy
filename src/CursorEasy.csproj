@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <Version>1.1.1</Version>
+    <Version>1.5.0</Version>
     <Product>CursorEasy</Product>
     <Description>A portable Windows cursor gallery and scheme manager.</Description>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
@@ -20,7 +20,9 @@
     <DebugType>embedded</DebugType>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="1.8.260803003" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="1.8.260921001"
+                      Condition="'$(WindowsAppSDKSelfContained)' == 'false'" />
     <Content Include="Assets\CursorEasy.ico;Assets\CursorEasy.png" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="../cursors/**/*.ani;../cursors/**/*.cur;../cursors/**/*.inf;../cursors/**/roles.json"
                       Exclude="../cursors/new/**">

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using Microsoft.Win32;
 
 namespace CursorEasy;
@@ -8,31 +9,32 @@ namespace CursorEasy;
 internal static class Preferences
 {
     public static HashSet<string> Favourites() =>
-        Read<string[]>("favourites.json")?.ToHashSet(StringComparer.OrdinalIgnoreCase) ?? new(StringComparer.OrdinalIgnoreCase);
+        Read("favourites.json", CursorJsonContext.Default.StringArray)?.ToHashSet(StringComparer.OrdinalIgnoreCase)
+        ?? new(StringComparer.OrdinalIgnoreCase);
 
     public static HashSet<string> ToggleFavourite(string id) => Locked(() =>
     {
         var favourites = Favourites();
         if (!favourites.Add(id))
             favourites.Remove(id);
-        Write("favourites.json", favourites.Order().ToArray());
+        Write("favourites.json", favourites.Order().ToArray(), CursorJsonContext.Default.StringArray);
         return favourites;
     });
 
-    public static T? Read<T>(string name)
+    public static T? Read<T>(string name, JsonTypeInfo<T> type)
     {
         string path = Path.Combine(Catalog.DataDirectory, name);
-        return File.Exists(path) ? JsonSerializer.Deserialize<T>(File.ReadAllText(path)) : default;
+        return File.Exists(path) ? JsonSerializer.Deserialize(File.ReadAllText(path), type) : default;
     }
 
-    public static void Write<T>(string name, T value)
+    public static void Write<T>(string name, T value, JsonTypeInfo<T> type)
     {
         Directory.CreateDirectory(Catalog.DataDirectory);
         string path = Path.Combine(Catalog.DataDirectory, name);
         string temporary = path + "." + Guid.NewGuid().ToString("N");
         try
         {
-            File.WriteAllText(temporary, JsonSerializer.Serialize(value));
+            File.WriteAllText(temporary, JsonSerializer.Serialize(value, type));
             File.Move(temporary, path, overwrite: true);
         }
         finally
@@ -95,7 +97,7 @@ internal static class WindowsScheme
             object? oldEntry = schemes.GetValue(name, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
             RegistryValueKind oldKind = oldEntry is null ? RegistryValueKind.None : schemes.GetValueKind(name);
             if (!CanRestore())
-                Preferences.Write(BackupFile, previous);
+                Preferences.Write(BackupFile, previous, CursorJsonContext.Default.Backup);
 
             try
             {
@@ -127,7 +129,8 @@ internal static class WindowsScheme
 
         using var key = Registry.CurrentUser.CreateSubKey(CursorKey);
         var current = Capture(key);
-        var previous = Preferences.Read<Backup>(BackupFile) ?? throw new InvalidDataException("The previous scheme could not be read.");
+        var previous = Preferences.Read(BackupFile, CursorJsonContext.Default.Backup)
+            ?? throw new InvalidDataException("The previous scheme could not be read.");
         try
         {
             Write(key, previous);
@@ -149,10 +152,20 @@ internal static class WindowsScheme
         {
             object? value = key.GetValue(name, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
             if (value is not null)
-                values.Add(new(name, key.GetValueKind(name), JsonSerializer.SerializeToElement(value)));
+                values.Add(new(name, key.GetValueKind(name), SerializeRegistryValue(value)));
         }
         return new(values.ToArray());
     }
+
+    private static JsonElement SerializeRegistryValue(object value) => value switch
+    {
+        string text => JsonSerializer.SerializeToElement(text, CursorJsonContext.Default.String),
+        int number => JsonSerializer.SerializeToElement(number, CursorJsonContext.Default.Int32),
+        long number => JsonSerializer.SerializeToElement(number, CursorJsonContext.Default.Int64),
+        byte[] bytes => JsonSerializer.SerializeToElement(bytes, CursorJsonContext.Default.ByteArray),
+        string[] strings => JsonSerializer.SerializeToElement(strings, CursorJsonContext.Default.StringArray),
+        _ => throw new InvalidDataException("The cursor scheme contains an unsupported registry value.")
+    };
 
     private static void Write(RegistryKey key, Backup snapshot)
     {
@@ -170,7 +183,7 @@ internal static class WindowsScheme
                 RegistryValueKind.DWord => value.Data.GetInt32(),
                 RegistryValueKind.QWord => value.Data.GetInt64(),
                 RegistryValueKind.Binary or RegistryValueKind.None => value.Data.GetBytesFromBase64(),
-                RegistryValueKind.MultiString => value.Data.Deserialize<string[]>()!,
+                RegistryValueKind.MultiString => value.Data.Deserialize(CursorJsonContext.Default.StringArray)!,
                 _ => value.Data.GetString()!
             };
             key.SetValue(name, data, value.Kind);

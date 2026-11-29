@@ -105,7 +105,7 @@ internal static class Catalog
         if (roleFile.Resource is not null)
         {
             using var stream = Open(roleFile.Resource);
-            var names = JsonSerializer.Deserialize<Dictionary<string, string>>(stream)
+            var names = JsonSerializer.Deserialize(stream, CursorJsonContext.Default.DictionaryStringString)
                 ?? throw new InvalidDataException($"Couldn't read the roles for {id}.");
             if (names.Keys.Any(key => !RoleKeys.Contains(key, StringComparer.Ordinal)))
                 throw new InvalidDataException($"{id} has an unknown cursor role.");

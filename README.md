@@ -10,6 +10,8 @@ CursorEasy is a portable Windows app for finding and applying cursor packs. Brow
 
 Open the EXE on Windows 11 or Windows 10 version 2004 or later. The Windows App SDK, .NET runtime, and cursor packs are bundled in the executable. First launch may take a moment while the runtime extracts.
 
+The smaller framework-dependent ZIP includes all cursor packs. Install the x64 .NET 8 Runtime and Windows App Runtime 1.8.12, then extract the entire ZIP and run `CursorEasy.exe` from the extracted folder. [Download the ZIP](https://github.com/ctrlcat0x/CursorEasy/releases/latest/download/CursorEasy-framework-dependent-win-x64.zip) · [Get .NET 8](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) · [Get Windows App Runtime 1.8.12](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads-archive#windows-app-sdk-18)
+
 ## Use CursorEasy
 
 - **Find a pack.** Type its name in the search bar, or press **Ctrl+F** to jump there.
@@ -35,6 +37,13 @@ dotnet publish src/CursorEasy.csproj -c Release -p:PublishProfile=Portable -o di
 ```
 
 The portable build is written to `dist/win-x64/CursorEasy.exe`. The [architecture guide](docs/architecture.md) describes the WinUI 3 interface, embedded catalog, preview renderer, and Windows cursor integration.
+
+To build the framework-dependent ZIP, publish to an empty folder and archive its contents.
+
+```powershell
+dotnet publish src/CursorEasy.csproj -c Release -p:PublishProfile=FrameworkDependent -o dist/framework-win-x64
+Compress-Archive -Path dist/framework-win-x64/* -DestinationPath dist/CursorEasy-framework-dependent-win-x64.zip -Force
+```
 
 ## Credits
 
