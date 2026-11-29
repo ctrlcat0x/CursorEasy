@@ -12,3 +12,16 @@
 Cursor data flows from the embedded files into the catalog, then into the gallery renderer or Windows scheme service. The supplied INF files are read as metadata. CursorEasy never invokes their installers. Favourites, the previous scheme snapshot, and materialized cursor files are stored under `%LOCALAPPDATA%\CursorEasy`. Windows references the materialized files after the app exits, so keep that directory while a CursorEasy scheme is in use.
 
 The app icon source is in src/Assets/CursorEasy.svg. The multi-resolution ICO supplies the executable and taskbar icon, and the matching PNG supplies the WinUI title bar icon.
+
+## Animated cursor assets
+
+An ANI file stores cursor images, step order, and per-step delays. The optimized packs store repeated frames once and reference them from the sequence table. Eligible 32-bit bitmaps use lossless RGBA PNG encoding. The optimizer checks that each bitmap's transparency mask agrees with its alpha channel before converting it. CursorEasy passes these standard ANI files through to Windows for both previews and applied schemes.
+
+On Windows with Python 3.10 or later and Pillow installed, use the optimizer to write verified, smaller copies of a pack's ANI files into a separate folder. To compare an existing build's source files against an original checkout, pass the two cursor roots and `--verify`.
+
+```powershell
+python tools/optimize_cursors.py 'cursors/Anime & Other/Makima' dist/optimized-makima
+python tools/optimize_cursors.py path/to/original/cursors cursors --verify
+```
+
+The comparison checks decoded pixels, per-resolution hotspots, and playback timing. It also compares every playback step with the Windows renderer at the gallery preview size and each stored resolution.
