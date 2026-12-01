@@ -18,13 +18,4 @@ The Portable publish profile trims unused managed code and compresses the app an
 
 ## Animated cursor assets
 
-An ANI file stores cursor images, step order, and per-step delays. The optimized packs store repeated frames once and reference them from the sequence table. Eligible 32-bit bitmaps use lossless RGBA PNG encoding. The optimizer checks that each bitmap's transparency mask agrees with its alpha channel before converting it. CursorEasy passes these standard ANI files through to Windows for both previews and applied schemes.
-
-On Windows with Python 3.10 or later and Pillow installed, use the optimizer to write verified, smaller copies of a pack's ANI files into a separate folder. To compare an existing build's source files against an original checkout, pass the two cursor roots and `--verify`.
-
-```powershell
-python tools/optimize_cursors.py 'cursors/Anime & Other/Makima' dist/optimized-makima
-python tools/optimize_cursors.py path/to/original/cursors cursors --verify
-```
-
-The comparison checks decoded pixels, per-resolution hotspots, and playback timing. It also compares every playback step with the Windows renderer at the gallery preview size and each stored resolution.
+An ANI file stores cursor images, step order, and per-step delays. Some bundled packs store repeated frames once and reference them from the sequence table. Eligible 32-bit frames use lossless RGBA PNG encoding. CursorEasy passes these standard ANI files through to Windows for both previews and applied schemes.
