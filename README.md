@@ -42,6 +42,15 @@ To build the framework-dependent ZIP, publish to an empty folder and archive its
 dotnet publish src/CursorEasy.csproj -c Release -p:PublishProfile=FrameworkDependent -o dist/framework-win-x64
 Compress-Archive -Path dist/framework-win-x64/* -DestinationPath dist/CursorEasy-framework-dependent-win-x64.zip -Force
 ```
+## Star History
+
+<a href="https://www.star-history.com/?repos=ctrlcat0x%2Fcursoreasy&type=date&legend=bottom-right">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ctrlcat0x/cursoreasy&type=date&theme=dark&legend=bottom-right" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=ctrlcat0x/cursoreasy&type=date&legend=bottom-right" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=ctrlcat0x/cursoreasy&type=date&legend=bottom-right" />
+ </picture>
+</a>
 
 ## Credits
 
